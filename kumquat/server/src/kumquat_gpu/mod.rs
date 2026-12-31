@@ -590,7 +590,7 @@ impl KumquatGpuConnection {
                         .lock()
                         .unwrap()
                         .export_blob(resource_id)?;
-                    let handle = MagmaGpuHandle::try_from(handle)?;
+                    let handle = handle.try_clone_magma_handle()?;
                     let mut vk_info: RutabagaVulkanInfo = Default::default();
                     if let Ok(vulkan_info) = kumquat_gpu
                         .rutabaga
